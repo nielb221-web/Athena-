@@ -855,6 +855,11 @@
             </div>
             <span id="myAttendanceStatusBadge" class="badge b-neutral">Not Marked</span>
           </div>
+
+          <div id="todayLectureSummaryBar" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Lectures Taken:</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" id="todayLectureSummaryPills"></div>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -1357,8 +1362,9 @@ function normalizeWorkspace(data) {
     }
   });
 
-  const predefTimetable = [{"id": "tt_s6_maj15_mon", "subjectId": "sub_s6_maj15", "day": "Monday", "time": "08:00 AM - 09:00 AM", "period": "Lecture 1", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Major 15)", "room": "Room 207"}, {"id": "tt_s6_maj15_tue", "subjectId": "sub_s6_maj15", "day": "Tuesday", "time": "08:00 AM - 09:00 AM", "period": "Lecture 1", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Major 15)", "room": "Room 207"}, {"id": "tt_s4_maj8_min3_mon", "subjectId": "sub_s4_maj8", "day": "Monday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 8 & Minor 3)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_maj8_min3_tue", "subjectId": "sub_s4_maj8", "day": "Tuesday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 8 & Minor 3)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_maj8_min3_wed", "subjectId": "sub_s4_maj8", "day": "Wednesday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 8 & Minor 3)", "room": "Room 205 (M&M)"}, {"id": "tt_s6_min5_thu", "subjectId": "sub_s6_min5", "day": "Thursday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Minor 5 / P-6)", "room": "Room 207"}, {"id": "tt_s6_min5_fri", "subjectId": "sub_s6_min5", "day": "Friday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Minor 5 / P-6)", "room": "Room 207"}, {"id": "tt_s6_min5_sat", "subjectId": "sub_s6_min5", "day": "Saturday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Minor 5 / P-6)", "room": "Room 207"}, {"id": "tt_s4_maj9_thu", "subjectId": "sub_s4_maj9", "day": "Thursday", "time": "10:00 AM - 11:00 AM", "period": "Lecture 3", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 9)", "room": "Room 207"}, {"id": "tt_s4_maj9_fri", "subjectId": "sub_s4_maj9", "day": "Friday", "time": "10:00 AM - 11:00 AM", "period": "Lecture 3", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 9)", "room": "Room 207"}, {"id": "tt_s4_maj9_sat", "subjectId": "sub_s4_maj9", "day": "Saturday", "time": "10:00 AM - 11:00 AM", "period": "Lecture 3", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 9)", "room": "Room 207"}, {"id": "tt_s2_maj4_wed", "subjectId": "sub_s2_maj4", "day": "Wednesday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s2_maj4_thu", "subjectId": "sub_s2_maj4", "day": "Thursday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s2_maj4_fri", "subjectId": "sub_s2_maj4", "day": "Friday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s2_maj4_sat", "subjectId": "sub_s2_maj4", "day": "Saturday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s4_maj8_lib_mon", "subjectId": "sub_s4_maj8", "day": "Monday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 4 (Major 8 \u2014 Assignment & Library)", "room": "Library / Dept"}, {"id": "tt_s4_maj9_lib_tue", "subjectId": "sub_s4_maj9", "day": "Tuesday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 4 (Major 9 \u2014 Assignment & Library)", "room": "Library / Dept"}, {"id": "tt_s4_min3_lib_thu", "subjectId": "sub_s4_min3", "day": "Thursday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 4 (Minor 3 \u2014 Assignment & Library)", "room": "Library / Dept"}, {"id": "tt_s6_min5_lib_thu", "subjectId": "sub_s6_min5", "day": "Thursday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 6 (Minor 5/6 \u2014 Assignment & Library)", "room": "Library / Dept"}];
-  const existingTtIds = new Set((data.timetable || []).map(t => t.id));
+  const predefTimetable = [{"id": "tt_s6_maj15_mon", "subjectId": "sub_s6_maj15", "day": "Monday", "time": "08:00 AM - 09:00 AM", "period": "Lecture 1", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Major 15)", "room": "Room 207"}, {"id": "tt_s6_maj15_tue", "subjectId": "sub_s6_maj15", "day": "Tuesday", "time": "08:00 AM - 09:00 AM", "period": "Lecture 1", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Major 15)", "room": "Room 207"}, {"id": "tt_s4_maj8_mon", "subjectId": "sub_s4_maj8", "day": "Monday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2A", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 8)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_maj8_tue", "subjectId": "sub_s4_maj8", "day": "Tuesday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2A", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 8)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_maj8_wed", "subjectId": "sub_s4_maj8", "day": "Wednesday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2A", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 8)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_min3_mon", "subjectId": "sub_s4_min3", "day": "Monday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2B", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Minor 3)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_min3_tue", "subjectId": "sub_s4_min3", "day": "Tuesday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2B", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Minor 3)", "room": "Room 205 (M&M)"}, {"id": "tt_s4_min3_wed", "subjectId": "sub_s4_min3", "day": "Wednesday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2B", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Minor 3)", "room": "Room 205 (M&M)"}, {"id": "tt_s6_min5_thu", "subjectId": "sub_s6_min5", "day": "Thursday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Minor 5 / P-6)", "room": "Room 207"}, {"id": "tt_s6_min5_fri", "subjectId": "sub_s6_min5", "day": "Friday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Minor 5 / P-6)", "room": "Room 207"}, {"id": "tt_s6_min5_sat", "subjectId": "sub_s6_min5", "day": "Saturday", "time": "09:00 AM - 10:00 AM", "period": "Lecture 2", "sessionType": "Theory Lecture", "batch": "BA Sem 6 (Minor 5 / P-6)", "room": "Room 207"}, {"id": "tt_s4_maj9_thu", "subjectId": "sub_s4_maj9", "day": "Thursday", "time": "10:00 AM - 11:00 AM", "period": "Lecture 3", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 9)", "room": "Room 207"}, {"id": "tt_s4_maj9_fri", "subjectId": "sub_s4_maj9", "day": "Friday", "time": "10:00 AM - 11:00 AM", "period": "Lecture 3", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 9)", "room": "Room 207"}, {"id": "tt_s4_maj9_sat", "subjectId": "sub_s4_maj9", "day": "Saturday", "time": "10:00 AM - 11:00 AM", "period": "Lecture 3", "sessionType": "Theory Lecture", "batch": "BA Sem 4 (Major 9)", "room": "Room 207"}, {"id": "tt_s2_maj4_wed", "subjectId": "sub_s2_maj4", "day": "Wednesday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s2_maj4_thu", "subjectId": "sub_s2_maj4", "day": "Thursday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s2_maj4_fri", "subjectId": "sub_s2_maj4", "day": "Friday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s2_maj4_sat", "subjectId": "sub_s2_maj4", "day": "Saturday", "time": "11:00 AM - 12:00 PM", "period": "Lecture 4", "sessionType": "Theory Lecture", "batch": "BA Sem 2 (Major 4)", "room": "Room 104"}, {"id": "tt_s4_maj8_lib_mon", "subjectId": "sub_s4_maj8", "day": "Monday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 4 (Major 8 \u2014 Assignment & Library)", "room": "Library / Dept"}, {"id": "tt_s4_maj9_lib_tue", "subjectId": "sub_s4_maj9", "day": "Tuesday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 4 (Major 9 \u2014 Assignment & Library)", "room": "Library / Dept"}, {"id": "tt_s4_min3_lib_thu", "subjectId": "sub_s4_min3", "day": "Thursday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 4 (Minor 3 \u2014 Assignment & Library)", "room": "Library / Dept"}, {"id": "tt_s6_min5_lib_thu", "subjectId": "sub_s6_min5", "day": "Thursday", "time": "01:30 PM - 02:30 PM", "period": "Assignment / Library", "sessionType": "Tutorial / Assignment", "batch": "BA Sem 6 (Minor 5/6 \u2014 Assignment & Library)", "room": "Library / Dept"}];
+  data.timetable = (data.timetable || []).filter(t => !String(t.id).startsWith('tt_s4_maj8_min3_'));
+  const existingTtIds = new Set(data.timetable.map(t => t.id));
   predefTimetable.forEach(pt => {
     if (!existingTtIds.has(pt.id)) {
       data.timetable.push({ ...pt, profileId: targetProfId });
@@ -1582,6 +1588,77 @@ function renderAll() {
 /* ==========================================================================
    1. TODAY & DAILY TOPIC / EXTRA WORK LOGGING
    ========================================================================== */
+function parseSlotStartMins(timeStr) {
+  if (!timeStr) return 9999;
+  const m = String(timeStr).match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  if (!m) return 9999;
+  let h = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  const mer = (m[3] || '').toUpperCase();
+  if (mer === 'PM' && h !== 12) h += 12;
+  else if (mer === 'AM' && h === 12) h = 0;
+  else if (!mer && h >= 1 && h <= 6) h += 12; // 1:30 to 6:00 without AM/PM treated as afternoon
+  return h * 60 + min;
+}
+
+function compareTimetableSlots(a, b) {
+  const diff = parseSlotStartMins(a.time) - parseSlotStartMins(b.time);
+  if (diff !== 0) return diff;
+  return String(a.period || a.batch || '').localeCompare(String(b.period || b.batch || ''));
+}
+
+function getWeeklyAndMonthlyLectureCounts(refDate) {
+  const base = refDate ? new Date(refDate) : new Date();
+  const baseKey = formatDateKey(base);
+  const monthPrefix = baseKey.slice(0, 7);
+
+  // Monday-to-Sunday window for the week containing `base`
+  const d0 = new Date(baseKey + 'T00:00:00');
+  const dayOfWeek = d0.getDay();
+  const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+  const weekStart = new Date(d0);
+  weekStart.setDate(d0.getDate() + diffToMon);
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 6);
+
+  let weekCount = 0, monthCount = 0, totalCount = 0;
+  let weekDelivered = 0, weekProxy = 0;
+  let monthDelivered = 0, monthProxy = 0;
+
+  Object.entries(ws.dailyOverrides || {}).forEach(([dk, rec]) => {
+    if (!rec || rec.holiday) return;
+    const dt = new Date(dk + 'T00:00:00');
+    const inWeek = dt >= weekStart && dt <= weekEnd;
+    const inMonth = dk.startsWith(monthPrefix);
+
+    Object.entries(rec.logs || {}).forEach(([slotId, status]) => {
+      if (status !== 'delivered' && status !== 'proxy') return;
+      const slot = (ws.timetable || []).find(s => s.id === slotId);
+      if (slot && slot.profileId && slot.profileId !== ws.activeProfileId) return;
+
+      totalCount++;
+      if (inWeek) {
+        weekCount++;
+        if (status === 'delivered') weekDelivered++;
+        else weekProxy++;
+      }
+      if (inMonth) {
+        monthCount++;
+        if (status === 'delivered') monthDelivered++;
+        else monthProxy++;
+      }
+    });
+  });
+
+  return {
+    weekCount, weekDelivered, weekProxy,
+    monthCount, monthDelivered, monthProxy,
+    totalCount,
+    weekLabel: `${formatDateKey(weekStart)} to ${formatDateKey(weekEnd)}`,
+    monthLabel: base.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+  };
+}
+
 function renderToday() {
   const d = getTargetDate();
   const dateKey = formatDateKey(d);
@@ -1658,7 +1735,7 @@ function renderToday() {
 
   const slots = ws.timetable
     .filter(s => s.profileId === ws.activeProfileId && s.day === dayName)
-    .sort((a, b) => a.time.localeCompare(b.time));
+    .sort(compareTimetableSlots);
 
   const container = document.getElementById('todaySlotsList');
   if (slots.length === 0) {
@@ -1781,6 +1858,16 @@ function renderToday() {
   `).join('') || `<p style="color:var(--muted); font-size:13px;">Add your top tasks for today.</p>`;
 
   document.getElementById('scratchpadArea').value = ws.scratchpad || '';
+
+  const pillsEl = document.getElementById('todayLectureSummaryPills');
+  if (pillsEl) {
+    const cnt = getWeeklyAndMonthlyLectureCounts(d);
+    pillsEl.innerHTML = `
+      <span class="badge b-accent" title="Week: ${cnt.weekLabel}">This Week: <strong>${cnt.weekCount}</strong> (${cnt.weekDelivered} Reg${cnt.weekProxy ? ' + ' + cnt.weekProxy + ' Proxy' : ''})</span>
+      <span class="badge b-emerald" title="${cnt.monthLabel}">This Month (${cnt.monthLabel}): <strong>${cnt.monthCount}</strong></span>
+      <span class="badge b-neutral">Term Total: <strong>${cnt.totalCount}</strong></span>
+    `;
+  }
 }
 
 function ensureDayRec(dateKey) {
@@ -1793,7 +1880,7 @@ function ensureDayRec(dateKey) {
 function setSlotStatus(dateKey, slotId, status) {
   const rec = ensureDayRec(dateKey);
   rec.logs[slotId] = rec.logs[slotId] === status ? '' : status;
-  queueSave(); renderToday(); renderAnalytics();
+  queueSave(); renderToday(); renderAnalytics(); renderLogbook();
 }
 
 function saveLectureTopic(dateKey, slotId, subjId, topicText) {
@@ -1992,7 +2079,7 @@ function renderTeaching() {
   matrix.innerHTML = DAYS.map(day => {
     const slots = ws.timetable
       .filter(s => s.profileId === ws.activeProfileId && s.day === day)
-      .sort((a, b) => a.time.localeCompare(b.time));
+      .sort(compareTimetableSlots);
     return `
       <div class="day-col">
         <div class="day-col-head">
@@ -3492,9 +3579,11 @@ function renderAnalytics() {
   const publishedCount = ws.research.filter(r => r.stage === 'Published').length;
   const topReasons = Object.entries(absentBreakdown).map(([k, v]) => `${k}: ${v}`).join(' • ') || 'No leaves recorded';
 
+  const wmCounts = getWeeklyAndMonthlyLectureCounts(new Date());
+
   document.getElementById('analyticsKpis').innerHTML = `
     <div class="card"><div style="font-size:12px;color:var(--muted);">My Attendance</div><div class="serif" style="font-size:26px;font-weight:700;color:var(--emerald);">${presentDays} Present${totalCollegeMins > 0 ? ' • ' + formatDurationHrsMins(totalCollegeMins) : ''}</div><div style="font-size:11.5px;color:var(--crimson);">${absentDays} Absent/Off (${escapeHtml(topReasons)})</div></div>
-    <div class="card"><div style="font-size:12px;color:var(--muted);">Lectures Delivered</div><div class="serif" style="font-size:28px;font-weight:700;color:var(--accent);">${deliveredCount}</div><div style="font-size:11.5px;color:var(--emerald);">+${proxyCount} proxy sessions</div></div>
+    <div class="card"><div style="font-size:12px;color:var(--muted);">Weekly &amp; Monthly Lectures</div><div class="serif" style="font-size:24px;font-weight:700;color:var(--accent);">${wmCounts.weekCount} This Week &bull; ${wmCounts.monthCount} This Month</div><div style="font-size:11.5px;color:var(--emerald);">Term Total: ${deliveredCount} regular + ${proxyCount} proxy</div></div>
     <div class="card"><div style="font-size:12px;color:var(--muted);">Extra Academic Hours</div><div class="serif" style="font-size:28px;font-weight:700;color:var(--amber);">${extraHours}h</div><div style="font-size:11.5px;color:var(--muted);">${(ws.extraWork||[]).length} logged duties</div></div>
     <div class="card"><div style="font-size:12px;color:var(--muted);">Avg Syllabus &amp; Research</div><div class="serif" style="font-size:28px;font-weight:700;">${avgSyllabus}%</div><div style="font-size:11.5px;color:var(--emerald);">${publishedCount}/${ws.research.length} papers published</div></div>
   `;
